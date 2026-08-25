@@ -1,0 +1,68 @@
+<!-- templates/jury_dashboard.html -->
+{% extends 'base.html' %}
+{% block content %}
+<h2>Jury Dashboard</h2>
+<p>Welcome, {{ current_user.username }}!</p>
+<div class="row mt-4">
+  <div class="col-md-12">
+    <div class="card mb-4">
+      <div class="card-header bg-primary text-white">
+        <h5 class="mb-0">Students to Evaluate</h5>
+      </div>
+      <div class="card-body">
+        {% if students_to_evaluate %}
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th>Student Name</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for student in students_to_evaluate %}
+                <tr>
+                  <td>{{ student.name }}</td>
+                  <td>
+                    <a href="{{ url_for('evaluate', student_id=student.id) }}" class="btn btn-sm btn-primary">Evaluate</a>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        {% else %}
+          <p>You have evaluated all students.</p>
+        {% endif %}
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header bg-success text-white">
+        <h5 class="mb-0">Evaluated Students</h5>
+      </div>
+      <div class="card-body">
+        {% if evaluated_students %}
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th>Student Name</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for student in evaluated_students %}
+                <tr>
+                  <td>{{ student.name }}</td>
+                  <td>
+                    <a href="{{ url_for('view_evaluation', student_id=student.id) }}" class="btn btn-sm btn-info">View Evaluation</a>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        {% else %}
+          <p>You haven't evaluated any students yet.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

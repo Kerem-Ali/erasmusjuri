@@ -1,0 +1,19 @@
+<!-- update_score.html -->
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Karne Puanı Güncelle - {{ student.name }}</h2>
+    
+    <form method="POST">
+        <div class="form-group">
+            <label for="report_card_score">Karne Puanı:</label>
+            <input type="number" step="0.01" class="form-control" id="report_card_score" 
+                  name="report_card_score" value="{{ student.report_card_score }}" required>
+        </div>
+        
+        <button type="submit" class="btn btn-primary mt-3">Kaydet</button>
+        <a href="{{ url_for('student_details', student_id=student.id) }}" class="btn btn-secondary mt-3">İptal</a>
+    </form>
+</div>
+{% endblock %}

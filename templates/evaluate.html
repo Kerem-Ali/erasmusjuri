@@ -1,0 +1,107 @@
+<!-- templates/evaluate.html -->
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Evaluate Student: {{ student.name }}</h2>
+
+<div class="evaluation-form">
+    <form method="POST">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="criteria-card card">
+                    <div class="card-header">
+                        <h5>English <span class="float-end importance-badge badge bg-info">Priority: 2</span></h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="criteria-description">Speaking ability, fluency, and practical usage.</p>
+                        <div class="mb-3">
+                            <label for="english" class="form-label">Score (0-100):</label>
+                            <input type="range" class="form-range" min="0" max="100" id="english" name="english" oninput="englishValue.innerHTML = this.value">
+                            <div class="text-center"><span id="englishValue">50</span>/100</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="criteria-card card">
+                    <div class="card-header">
+                        <h5>School Participation <span class="float-end importance-badge badge bg-info">Priority: 4</span></h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="criteria-description">Activity level at school, involvement in projects.</p>
+                        <div class="mb-3">
+                            <label for="school_participation" class="form-label">Score (0-100):</label>
+                            <input type="range" class="form-range" min="0" max="100" id="school_participation" name="school_participation" oninput="schoolValue.innerHTML = this.value">
+                            <div class="text-center"><span id="schoolValue">50</span>/100</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="criteria-card card">
+                    <div class="card-header">
+                        <h5>Software <span class="float-end importance-badge badge bg-info">Priority: 5</span></h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="criteria-description">Code development phases, coding style and approach.</p>
+                        <div class="mb-3">
+                            <label for="software" class="form-label">Score (0-100):</label>
+                            <input type="range" class="form-range" min="0" max="100" id="software" name="software" oninput="softwareValue.innerHTML = this.value">
+                            <div class="text-center"><span id="softwareValue">50</span>/100</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="criteria-card card">
+                    <div class="card-header">
+                        <h5>Hardware <span class="float-end importance-badge badge bg-primary">Priority: 1</span></h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="criteria-description">Visual presentation of project, benefits of the project, candidate's knowledge competency.</p>
+                        <div class="mb-3">
+                            <label for="hardware" class="form-label">Score (0-100):</label>
+                            <input type="range" class="form-range" min="0" max="100" id="hardware" name="hardware" oninput="hardwareValue.innerHTML = this.value">
+                            <div class="text-center"><span id="hardwareValue">50</span>/100</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="criteria-card card">
+                    <div class="card-header">
+                        <h5>Originality <span class="float-end importance-badge badge bg-info">Priority: 3</span></h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="criteria-description">Personal contribution, ability to reach different levels.</p>
+                        <div class="mb-3">
+                            <label for="originality" class="form-label">Score (0-100):</label>
+                            <input type="range" class="form-range" min="0" max="100" id="originality" name="originality" oninput="originalityValue.innerHTML = this.value">
+                            <div class="text-center"><span id="originalityValue">50</span>/100</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-12">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5>Additional Comments</h5>
+                    </div>
+                    <div class="card-body">
+                        <textarea class="form-control" id="comments" name="comments" rows="3" placeholder="Optional comments about the student"></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="d-grid gap-2">
+            <button type="submit" class="btn btn-primary btn-lg">Submit Evaluation</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

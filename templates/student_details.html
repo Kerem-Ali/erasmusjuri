@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Student Details: {{ student.name }}</h2>
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Evaluation Summary</h5>
+            </div>
+            <div class="card-body">
+                {% set avg_scores = student.get_average_scores() %}
+                <div class="row">
+                    <div class="col-md-6">
+                        <table class="table">
+                            <tbody>
+                                <tr>
+                                    <th>English (Priority: 2)</th>
+                                    <td>{{ avg_scores.english }}/100</td>
+                                </tr>
+                                <tr>
+                                    <th>School Participation (Priority: 4)</th>
+                                    <td>{{ avg_scores.school_participation }}/100</td>
+                                </tr>
+                                <tr>
+                                    <th>Software (Priority: 5)</th>
+                                    <td>{{ avg_scores.software }}/100</td>
+                                </tr>
+                                <tr>
+                                    <th>Hardware (Priority: 1)</th>
+                                    <td>{{ avg_scores.hardware }}/100</td>
+                                </tr>
+                                <tr>
+                                    <th>Originality (Priority: 3)</th>
+                                    <td>{{ avg_scores.originality }}/100</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card bg-light">
+                            <div class="card-body text-center">
+                                <h4>Weighted Total Score</h4>
+                                <h2 class="display-4">{{ avg_scores.total }}/100</h2>
+                                <p class="text-muted">Based on {{ student.get_jury_count() }} jury evaluations</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">Individual Jury Evaluations</h5>
+            </div>
+            <div class="card-body">
+                {% if evaluations %}
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Jury</th>
+                            <th>English</th>
+                            <th>School Part.</th>
+                            <th>Software</th>
+                            <th>Hardware</th>
+                            <th>Originality</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for eval in evaluations %}
+                        <tr>
+                            <td>{{ eval.jury.username }}</td>
+                            <td>{{ eval.english }}/100</td>
+                            <td>{{ eval.school_participation }}/100</td>
+                            <td>{{ eval.software }}/100</td>
+                            <td>{{ eval.hardware }}/100</td>
+                            <td>{{ eval.originality }}/100</td>
+                            <td>{{ eval.timestamp.strftime('%Y-%m-%d') }}</td>
+                            <td>
+                                <a href="{{ url_for('view_jury_comments', evaluation_id=eval.id) }}" class="btn btn-sm btn-info">
+                                    <i class="fas fa-comment"></i> Show Comments
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                <p>No evaluations yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

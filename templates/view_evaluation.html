@@ -1,0 +1,66 @@
+<!-- templates/view_evaluation.html -->
+{% extends 'base.html' %}
+{% block content %}
+<h2>Evaluation for {{ student.name }}</h2>
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Your Evaluation</h5>
+            </div>
+            <div class="card-body">
+                <form action="{{ url_for('update_evaluation', student_id=student.id) }}" method="POST">
+                    <table class="table">
+                        <tbody>
+                            <tr>
+                                <th>English (Priority: 2)</th>
+                                <td>
+                                    <input type="number" name="english" class="form-control" value="{{ evaluation.english }}" min="0" max="100">
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>School Participation (Priority: 4)</th>
+                                <td>
+                                    <input type="number" name="school_participation" class="form-control" value="{{ evaluation.school_participation }}" min="0" max="100">
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Software (Priority: 5)</th>
+                                <td>
+                                    <input type="number" name="software" class="form-control" value="{{ evaluation.software }}" min="0" max="100">
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Hardware (Priority: 1)</th>
+                                <td>
+                                    <input type="number" name="hardware" class="form-control" value="{{ evaluation.hardware }}" min="0" max="100">
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Originality (Priority: 3)</th>
+                                <td>
+                                    <input type="number" name="originality" class="form-control" value="{{ evaluation.originality }}" min="0" max="100">
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Comments</th>
+                                <td>
+                                    <textarea name="comments" class="form-control">{{ evaluation.comments or '' }}</textarea>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Evaluation Date</th>
+                                <td>{{ evaluation.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="mt-3">
+                        <button type="submit" class="btn btn-success">Save Changes</button>
+                        <a href="{{ url_for('dashboard') }}" class="btn btn-primary">Back to Dashboard</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+  <div class="card shadow-sm">
+    <div class="card-header bg-info text-white">
+      <h5 class="mb-0">
+        Jury Comments: {{ evaluation.jury.username }} for {{ student.name }}
+      </h5>
+    </div>
+    <div class="card-body">
+      <div class="row mb-4">
+        <div class="col-md-6">
+          <h6>Evaluation Summary:</h6>
+          <table class="table table-bordered">
+            <tbody>
+              <tr>
+                <th>English:</th>
+                <td>{{ evaluation.english }}/100</td>
+              </tr>
+              <tr>
+                <th>School Participation:</th>
+                <td>{{ evaluation.school_participation }}/100</td>
+              </tr>
+              <tr>
+                <th>Software:</th>
+                <td>{{ evaluation.software }}/100</td>
+              </tr>
+              <tr>
+                <th>Hardware:</th>
+                <td>{{ evaluation.hardware }}/100</td>
+              </tr>
+              <tr>
+                <th>Originality:</th>
+                <td>{{ evaluation.originality }}/100</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="col-md-6">
+          <h6>Evaluation Date:</h6>
+          <p>{{ evaluation.timestamp.strftime('%Y-%m-%d %H:%M') }}</p>
+        </div>
+      </div>
+      
+      <!-- Enhanced Comments Section -->
+      <div class="card border-left-primary shadow">
+        <div class="card-header bg-gradient-light">
+          <h6 class="mb-0 font-weight-bold text-primary">
+            <i class="fas fa-comments mr-2"></i>Jury Feedback
+          </h6>
+        </div>
+        <div class="card-body">
+          <div class="comments-container bg-light rounded p-4" style="min-height: 250px; max-height: 400px; overflow-y: auto;">
+            {% if evaluation.comments %}
+                {% set lines = evaluation.comments.split('\n') %}
+                {% for line in lines %}
+                    <p class="mb-1">{{ line }}</p>
+                {% endfor %}
+            {% else %}
+                <p class="text-muted mb-0">No comments provided by this jury member.</p>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+      
+      <div class="mt-4">
+        <a href="{{ url_for('student_details', student_id=student.id) }}" class="btn btn-primary">
+          <i class="fas fa-arrow-left"></i> Back to Student Details
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

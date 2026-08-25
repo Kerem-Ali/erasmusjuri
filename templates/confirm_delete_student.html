@@ -1,0 +1,23 @@
+<!-- templates/confirm_delete_student.html -->
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-header bg-danger text-white">
+            <h4>Delete Student</h4>
+        </div>
+        <div class="card-body">
+            <h5>Are you sure you want to delete the student "{{ student.name }}"?</h5>
+            <p class="text-danger">Warning: This action cannot be undone. All evaluations for this student will also be deleted.</p>
+            
+            <form method="POST">
+                <div class="d-flex justify-content-between mt-4">
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Cancel</a>
+                    <button type="submit" class="btn btn-danger">Delete Student</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

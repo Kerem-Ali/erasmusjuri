@@ -1,0 +1,36 @@
+<!-- report_cards.html -->
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Öğrenci Karne Puanları</h2>
+    
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>İsim</th>
+                <th>Karne Puanı</th>
+                <th>İşlemler</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for student in students %}
+            <tr>
+                <td>{{ student.id }}</td>
+                <td>{{ student.name }}</td>
+                <td>{{ student.report_card_score }}</td>
+                <td>
+                    <a href="{{ url_for('update_report_card_score', student_id=student.id) }}" 
+                       class="btn btn-sm btn-primary">Puanı Güncelle</a>
+                    <a href="{{ url_for('student_details', student_id=student.id) }}" 
+                       class="btn btn-sm btn-info">Detaylar</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    
+    <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Kontrol Paneline Dön</a>
+</div>
+{% endblock %}

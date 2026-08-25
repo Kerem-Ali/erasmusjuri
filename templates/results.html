@@ -1,0 +1,55 @@
+<!-- templates/results.html -->
+{% extends 'base.html' %}
+{% block content %}
+<h2>Erasmus Selection Results</h2>
+<div class="row mt-4">
+  <div class="col-md-12">
+    <div class="card">
+      <div class="card-header bg-primary text-white">
+        <h5 class="mb-0">Student Rankings</h5>
+      </div>
+      <div class="card-body">
+        {% if results %}
+          <table class="table table-striped results-table">
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Student Name</th>
+                <th>Hardware (20%)</th>
+                <th>English (20%)</th>
+                <th>Originality (20%)</th>
+                <th>School Part. (20%)</th>
+                <th>Software (20%)</th>
+                <th>Total</th>
+                <th>Jury Count</th>
+                <th>Actions</th>
+                
+              </tr>
+            </thead>
+            <tbody>
+              {% for result in results %}
+                <tr>
+                  <td><strong>{{ loop.index }}</strong></td>
+                  <td>{{ result.name }}</td>
+                  <td>{{ result.scores.hardware }}</td>
+                  <td>{{ result.scores.english }}</td>
+                  <td>{{ result.scores.originality }}</td>
+                  <td>{{ result.scores.school_participation }}</td>
+                  <td>{{ result.scores.software }}</td>
+                  <td><strong>{{ result.scores.total }}</strong></td>
+                  <td>{{ result.jury_count }} / 9</td>
+                  <td>
+                    <a href="{{ url_for('student_details', student_id=result.id) }}" class="btn btn-sm btn-info">Details</a>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        {% else %}
+          <p>No evaluations have been submitted yet.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
